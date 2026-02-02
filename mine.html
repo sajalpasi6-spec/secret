@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Devansh 💕</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Indie+Flower&family=Short+Stack&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #ffe6f2;
+            font-family: 'Short Stack', cursive;
+            color: #b30059;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #ff3399;
+            margin-bottom: 30px;
+            padding: 0 10px;
+            animation: pulse 2s infinite alternate;
+        }
+        
+        .buttons-container {
+            display: flex;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .btn {
+            padding: 15px 35px;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Short Stack', cursive;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-yes {
+            background-color: #ff4d94;
+            color: white;
+        }
+        
+        .btn-yes:hover {
+            background-color: #ff0066;
+            transform: scale(1.05);
+        }
+        
+        .btn-yes:active {
+            transform: scale(0.98);
+        }
+        
+        .btn-no {
+            background-color: #ff99cc;
+            color: #99004d;
+            transition: all 0.5s ease;
+        }
+        
+        .no-message {
+            font-size: 1rem;
+            margin-top: 8px;
+            color: #ff3399;
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 0.3s;
+            height: 25px;
+        }
+        
+        .hearts-container, .balloons-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .heart {
+            position: absolute;
+            color: #ff3366;
+            font-size: 16px;
+            opacity: 0.5;
+            animation: floatHeart 12s linear infinite;
+        }
+        
+        .balloon {
+            position: absolute;
+            width: 45px;
+            height: 60px;
+            border-radius: 50%;
+            bottom: -100px;
+            animation: floatBalloon 25s linear infinite;
+            opacity: 0.6;
+        }
+        
+        .balloon::after {
+            content: '';
+            position: absolute;
+            width: 1px;
+            height: 50px;
+            background-color: rgba(255, 255, 255, 0.4);
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .balloon:nth-child(1) { background-color: #ffb3d9; left: 10%; animation-delay: 0s; }
+        .balloon:nth-child(2) { background-color: #ffccff; left: 25%; animation-delay: 4s; }
+        .balloon:nth-child(3) { background-color: #ffb3e6; left: 40%; animation-delay: 8s; }
+        .balloon:nth-child(4) { background-color: #ff99cc; left: 60%; animation-delay: 2s; }
+        .balloon:nth-child(5) { background-color: #ffb3d9; left: 75%; animation-delay: 6s; }
+        
+        .message {
+            margin-top: 40px;
+            max-width: 650px;
+            font-size: 1rem;
+            color: #cc0066;
+            line-height: 1.6;
+            text-align: left;
+            padding: 0 20px;
+            display: none;
+        }
+        
+        .message h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.6rem;
+            color: #ff3399;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .message p {
+            margin-bottom: 15px;
+        }
+        
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: #ff0066;
+            text-align: right;
+            margin-top: 20px;
+        }
+        
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.5;
+            }
+            90% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes floatBalloon {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(30px);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            100% {
+                transform: scale(1.01);
+            }
+        }
+        
+        @keyframes wiggle {
+            0%, 100% {
+                transform: translateX(0);
+            }
+            25% {
+                transform: translateX(20px);
+            }
+            50% {
+                transform: translateX(-20px);
+            }
+            75% {
+                transform: translateX(10px);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.2rem;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+                font-size: 1.3rem;
+            }
+            
+            .buttons-container {
+                gap: 20px;
+            }
+            
+            .message {
+                font-size: 0.95rem;
+                padding: 0 15px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .title {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                padding: 10px 20px;
+                font-size: 1.1rem;
+            }
+            
+            .buttons-container {
+                flex-direction: column;
+                gap: 15px;
+                align-items: center;
+            }
+        }
+        
+        footer {
+            margin-top: 40px;
+            font-size: 0.9rem;
+            color: #ff66b2;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-container" id="heartsContainer"></div>
+    <div class="balloons-container">
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+    </div>
+    
+    <div class="container">
+        <h1 class="title">Devansh, will you be my Valentine? 💕</h1>
+        
+        <div class="buttons-container" id="buttonsContainer">
+            <button class="btn btn-yes" id="yesBtn">
+                Yes baby 💖
+            </button>
+            
+            <div>
+                <button class="btn btn-no" id="noBtn">
+                    No 😝
+                </button>
+                <div class="no-message" id="noMessage"></div>
+            </div>
+        </div>
+        
+        <div class="message" id="message">
+            <h3>To My Devansh 💖</h3>
+            <p>My love,</p>
+            <p>Even though we're miles apart, my heart is always with you. Every moment we share, every conversation we have, every laugh we exchange - they all mean the world to me.</p>
+            <p>You are the most incredible person I've ever known. Your kindness, your smile, the way you understand me without words - these are things I cherish every single day.</p>
+            <p>Distance may separate us physically, but it only makes my love for you grow stronger. I think of you constantly and count down the moments until we're together again.</p>
+            <p>Thank you for being you. Thank you for loving me. Thank you for being my person.</p>
+            <p>Happy Valentine's Day, my love. I'm yours, always and forever.</p>
+            <div class="signature">With all my love 💗</div>
+        </div>
+        
+        <footer>
+            Made with endless love for my Devansh
+        </footer>
+    </div>
+    
+    <script>
+        // Create floating hearts
+        const heartsContainer = document.getElementById('heartsContainer');
+        const heartCount = 35;
+        
+        for (let i = 0; i < heartCount; i++) {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            
+            const size = Math.random() * 10 + 6;
+            const left = Math.random() * 100;
+            const delay = Math.random() * 5;
+            const duration = Math.random() * 15 + 12;
+            
+            heart.style.fontSize = `${size}px`;
+            heart.style.left = `${left}%`;
+            heart.style.animationDelay = `${delay}s`;
+            heart.style.animationDuration = `${duration}s`;
+            
+            heartsContainer.appendChild(heart);
+        }
+        
+        // Handle the "No" button playful behavior
+        const noBtn = document.getElementById('noBtn');
+        const noMessage = document.getElementById('noMessage');
+        const messages = [
+            "You can't say no! 😉",
+            "Try again! 😊",
+            "I know you want to say yes! 💕",
+            "Not an option! 😜",
+            "Come on baby! 🥺"
+        ];
+        
+        let messageIndex = 0;
+        let escapeCount = 0;
+        
+        noBtn.addEventListener('mouseover', function() {
+            const x = Math.random() * (window.innerWidth - this.offsetWidth);
+            const y = Math.random() * (window.innerHeight - this.offsetHeight);
+            
+            this.style.position = 'fixed';
+            this.style.left = `${x}px`;
+            this.style.top = `${y}px`;
+            
+            noMessage.textContent = messages[messageIndex];
+            noMessage.style.opacity = '1';
+            
+            messageIndex = (messageIndex + 1) % messages.length;
+            escapeCount++;
+            
+            if (escapeCount > 3) {
+                const currentScale = parseFloat(getComputedStyle(this).transform.split(',')[3]) || 1;
+                this.style.transform = `scale(${currentScale * 0.9})`;
+            }
+            
+            this.style.animation = 'wiggle 0.5s ease';
+            setTimeout(() => {
+                this.style.animation = '';
+            }, 500);
+        });
+        
+        noBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            this.style.animation = 'wiggle 0.5s ease';
+            
+            setTimeout(() => {
+                this.style.animation = '';
+            }, 500);
+            
+            noMessage.textContent = "You can't click me! 😝";
+            noMessage.style.opacity = '1';
+            
+            setTimeout(() => {
+                noMessage.style.opacity = '0';
+            }, 1500);
+        });
+        
+        // Handle the "Yes" button click
+        const yesBtn = document.getElementById('yesBtn');
+        const messageDiv = document.getElementById('message');
+        
+        yesBtn.addEventListener('click', function() {
+            // Remove the "No" button and its container
+            const noButtonContainer = noBtn.parentElement;
+            noButtonContainer.remove();
+            
+            // Show the love message
+            messageDiv.style.display = 'block';
+            
+            // Update the "Yes" button
+            yesBtn.innerHTML = "Yes! I'm yours forever 💕";
+            yesBtn.style.background = '#ff0066';
+            yesBtn.style.cursor = 'default';
+            yesBtn.disabled = true;
+            
+            // Create celebration hearts
+            for (let i = 0; i < 10; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '💖';
+                
+                const size = Math.random() * 15 + 8;
+                const left = Math.random() * 100;
+                const delay = Math.random() * 2;
+                const duration = Math.random() * 8 + 5;
+                
+                heart.style.fontSize = `${size}px`;
+                heart.style.left = `${left}%`;
+                heart.style.animationDelay = `${delay}s`;
+                heart.style.animationDuration = `${duration}s`;
+                heart.style.color = '#ff0066';
+                heart.style.opacity = '0.7';
+                
+                heartsContainer.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.remove();
+                }, (duration + delay) * 1000);
+            }
+            
+            // Scroll to message
+            setTimeout(() => {
+                messageDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 300);
+        });
+    </script>
+</body>
+</html>
